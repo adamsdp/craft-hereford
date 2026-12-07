@@ -5,454 +5,276 @@
 <title>How to Buy Comic</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
 <style>
+  /* Craft Hereford logo pack palette and fonts */
   :root {
     --blue: #6894ae;
-    --blue-deep: #2f5568;
     --cream: #f7e1b2;
-    --cream-light: #fdf6e7;
-    --ink: #161616;
-    --yellow: #ffd84a;
-    --coral: #ef6a55;
-    --skin: #f2c4a0;
+    --deep: #2f5568;
+    --soft: #fdf6e7;
+    --stitch: #b9c9d1;
   }
   @page { size: A4; margin: 0; }
   * { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; background: #888; }
-  body { font-family: "Comic Neue", "Comic Sans MS", cursive; color: var(--ink); }
+  html, body { margin: 0; padding: 0; background: #ccc; }
+  body { font-family: "Quicksand", "Trebuchet MS", sans-serif; font-weight: 500; color: var(--deep); }
 
   .page {
     width: 210mm; height: 297mm; margin: 0 auto; overflow: hidden;
-    padding: 7mm;
-    background-color: var(--cream-light);
-    background-image: radial-gradient(rgba(104,148,174,.28) 1.1px, transparent 1.3px);
-    background-size: 3.2mm 3.2mm;
+    background: var(--soft);
+    padding: 10mm 12mm 9mm;
     display: grid;
-    grid-template-rows: 44mm 1fr 1fr 1fr 15mm;
-    gap: 4mm;
+    grid-template-rows: auto 1fr 1fr 1fr auto auto;
+    gap: 5mm;
   }
 
-  /* ---------- header ---------- */
-  .header {
-    position: relative;
-    border: 1.4mm solid var(--ink);
-    background: var(--blue);
-    background-image: radial-gradient(rgba(255,255,255,.22) 1.4px, transparent 1.6px);
-    background-size: 2.6mm 2.6mm;
-    display: flex; align-items: center; gap: 5mm;
-    padding: 0 6mm;
-    box-shadow: 2mm 2mm 0 var(--ink);
-    overflow: hidden;
+  /* header */
+  .header { text-align: center; }
+  .stitch-line { border-top: 0.9mm dashed var(--stitch); }
+  .header img { height: 22mm; display: block; margin: 4.5mm auto 3mm; }
+  h1 {
+    font-family: "Comfortaa", sans-serif; font-weight: 700;
+    font-size: 11mm; line-height: 1.1; margin: 0; color: var(--deep);
   }
-  .header::before { /* sunburst */
-    content: ""; position: absolute; inset: -60mm -20mm;
-    background: repeating-conic-gradient(from 0deg at 82% 50%, rgba(255,255,255,.13) 0 6deg, transparent 6deg 14deg);
-    pointer-events: none;
-  }
-  .header img { width: 32mm; height: 32mm; position: relative; filter: drop-shadow(1mm 1mm 0 var(--ink)); }
-  .title { position: relative; flex: 1; }
-  .title h1 {
-    font-family: "Bangers", Impact, sans-serif; font-weight: 400;
-    font-size: 21mm; line-height: .95; margin: 0; letter-spacing: 1mm; white-space: nowrap;
-    color: var(--yellow);
-    -webkit-text-stroke: .9mm var(--ink);
-    paint-order: stroke fill;
-    text-shadow: 1.4mm 1.4mm 0 var(--ink);
-    transform: rotate(-2deg);
-    transform-origin: left center;
-  }
-  .title p {
-    margin: 2.5mm 0 0; display: inline-block;
-    background: #fff; border: .8mm solid var(--ink);
-    padding: 1mm 3mm; font-size: 4.6mm; transform: rotate(-1deg);
-  }
-  .burst {
-    position: relative; width: 36mm; height: 36mm; flex: none;
-    display: grid; place-items: center;
-  }
-  .burst svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .burst span {
-    position: relative; font-family: "Bangers", Impact, sans-serif; font-size: 6.4mm;
-    line-height: .95; text-align: center; transform: rotate(8deg); color: var(--ink);
-  }
+  .header p { margin: 1mm 0 4mm; font-size: 5mm; color: var(--blue); font-weight: 700; }
 
-  /* ---------- panels ---------- */
-  .row { display: grid; gap: 4mm; min-height: 0; }
-  .row.a { grid-template-columns: 1.45fr 1fr; }
-  .row.b { grid-template-columns: 1fr 1.45fr; }
+  /* panels */
   .panel {
     position: relative; min-height: 0;
-    border: 1.2mm solid var(--ink);
     background: #fff;
-    box-shadow: 1.6mm 1.6mm 0 var(--ink);
+    border: 0.8mm solid var(--deep);
+    border-radius: 6mm;
     overflow: hidden;
+  }
+  .panel::after { /* stitched edge, like the ring in the logo */
+    content: ""; position: absolute; inset: 1.8mm; border-radius: 4.5mm;
+    border: 0.5mm dashed var(--stitch); pointer-events: none; z-index: 3;
   }
   .panel > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
   .caption {
-    position: absolute; top: 0; left: 0; z-index: 2; max-width: 78%;
-    background: var(--yellow);
-    border-right: .9mm solid var(--ink); border-bottom: .9mm solid var(--ink);
-    padding: 1.4mm 3mm 1.6mm;
-    font-size: 3.7mm; line-height: 1.2;
+    position: absolute; z-index: 2; top: 0; bottom: 0; width: 44%;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 0 6mm 0 8mm;
   }
-  .caption b {
-    display: block; font-family: "Bangers", Impact, sans-serif; font-weight: 400;
-    font-size: 6.4mm; letter-spacing: .3mm; line-height: 1; color: var(--blue-deep);
+  .panel.right .caption { right: 0; padding: 0 8mm 0 4mm; }
+  .step {
+    width: 13mm; height: 13mm; border-radius: 50%;
+    background: var(--blue); color: #fff;
+    display: grid; place-items: center; position: relative;
+    font-family: "Comfortaa", sans-serif; font-weight: 700; font-size: 6.5mm;
+    margin-bottom: 2.5mm;
   }
-  .num {
-    font-family: "Bangers", Impact, sans-serif; color: #fff; background: var(--coral);
-    border: .7mm solid var(--ink); border-radius: 50%;
-    display: inline-grid; place-items: center; width: 7mm; height: 7mm;
-    font-size: 4.8mm; margin-right: 1.5mm; vertical-align: .4mm;
+  .step::before { content: ""; position: absolute; inset: 0.9mm; border-radius: 50%; border: 0.35mm dashed #fff; }
+  .caption h2 {
+    font-family: "Comfortaa", sans-serif; font-weight: 700;
+    font-size: 6mm; line-height: 1.2; margin: 0 0 1.8mm; color: var(--deep);
   }
+  .caption p { margin: 0; font-size: 4mm; line-height: 1.4; }
 
-  /* ---------- footer ---------- */
+  /* stays local */
+  .local {
+    background: var(--cream); border-radius: 6mm; padding: 3.5mm 6mm;
+    display: grid; grid-template-columns: auto 1fr 1fr 1fr; gap: 5mm; align-items: center;
+  }
+  .local h3 { font-family: "Comfortaa", sans-serif; font-size: 5.2mm; line-height: 1.25; margin: 0; }
+  .local div { display: flex; align-items: center; gap: 2.5mm; font-size: 3.6mm; line-height: 1.3; }
+  .local svg { width: 11mm; height: 11mm; flex: none; }
+
   .footer {
-    border: 1.2mm solid var(--ink); background: var(--blue-deep); color: #fff;
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 0 5mm; font-size: 3.8mm; box-shadow: 1.6mm 1.6mm 0 var(--ink);
+    display: flex; justify-content: space-between; align-items: center;
+    border-top: 0.9mm dashed var(--stitch); padding-top: 3mm; font-size: 3.8mm;
   }
-  .footer strong { font-family: "Bangers", Impact, sans-serif; font-weight: 400; font-size: 6.4mm; letter-spacing: .4mm; color: var(--yellow); }
+  .footer b { font-family: "Comfortaa", sans-serif; font-size: 4.6mm; }
 
-  @media screen and (max-width: 820px) {
-    .page { zoom: calc(100vw / 210mm); }
-  }
+  @media screen and (max-width: 820px) { .page { zoom: calc(100vw / 210mm); } }
   @media print { html, body { background: none; } }
 </style>
 </head>
 <body>
 <div class="page">
 
-  <!-- HEADER -->
   <header class="header">
-    <img src="../../assets/logo/craft-hereford-mark.svg" alt="Craft Hereford">
-    <div class="title">
-      <h1>How to buy!</h1>
-      <p>Handmade treasures in five easy steps</p>
-    </div>
-    <div class="burst">
-      <svg viewBox="0 0 100 100" aria-hidden="true">
-        <polygon fill="#ef6a55" stroke="#161616" stroke-width="3.5" stroke-linejoin="round"
-          points="50,2 58,22 76,8 73,30 96,26 80,43 98,56 76,61 86,82 64,74 60,97 49,78 36,96 33,74 12,84 23,62 2,54 21,43 6,24 28,29 25,6 42,22"/>
-      </svg>
-      <span>No queue!<br>No fuss!</span>
-    </div>
+    <div class="stitch-line"></div>
+    <img src="../../assets/logo/craft-hereford-horizontal.svg" alt="Craft Hereford">
+    <h1>How to buy</h1>
+    <p>Three easy steps. No queue, no fuss.</p>
+    <div class="stitch-line"></div>
   </header>
 
-  <!-- ROW 1 -->
-  <div class="row a">
-    <!-- Panel 1: spot a cabinet -->
-    <div class="panel">
-      <div class="caption"><b><span class="num">1</span>Spot a cabinet</b>Find one in a local coffee shop.</div>
-      <svg viewBox="0 0 330 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <defs>
-          <pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.2" fill="#e8c98a"/></pattern>
-        </defs>
-        <rect width="330" height="200" fill="#f7e1b2"/>
-        <rect width="330" height="200" fill="url(#dots)"/>
-        <!-- floor -->
-        <rect y="168" width="330" height="32" fill="#c99a6b" stroke="#161616" stroke-width="3"/>
-        <line x1="0" y1="184" x2="330" y2="184" stroke="#a87a4e" stroke-width="2"/>
+  <!-- STEP 1 -->
+  <section class="panel">
+    <div class="caption">
+      <div class="step">1</div>
+      <h2>Spot a cabinet</h2>
+      <p>Find one in a local coffee shop and take a good look while you enjoy your drink.</p>
+    </div>
+    <svg viewBox="0 0 400 130" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g stroke="#2f5568" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+        <!-- wall + floor -->
+                <path d="M160 112 H410 V140 H160 Z" fill="#f7e1b2"/>
         <!-- window -->
-        <rect x="18" y="62" width="64" height="70" fill="#cfe6f2" stroke="#161616" stroke-width="3"/>
-        <line x1="50" y1="62" x2="50" y2="132" stroke="#161616" stroke-width="3"/>
-        <line x1="18" y1="97" x2="82" y2="97" stroke="#161616" stroke-width="3"/>
-        <path d="M26 72 l12 -6 M60 74 l12 -6" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
-        <!-- cafe sign -->
-        <rect x="16" y="140" width="70" height="20" rx="3" fill="#2f5568" stroke="#161616" stroke-width="3"/>
-        <text x="51" y="155" text-anchor="middle" font-family="Bangers, Impact" font-size="14" fill="#fff" letter-spacing="1">CAFÉ</text>
+        <rect x="172" y="28" width="46" height="52" rx="3" fill="#ffffff"/>
+        <path d="M195 28 V80 M172 54 H218"/>
+        <path d="M178 38 l8 -5 M202 40 l8 -5" stroke="#b9c9d1" stroke-width="3"/>
+        <!-- little plant -->
+        <path d="M188 112 l3 -16 h10 l3 16 z" fill="#6894ae"/>
+        <path d="M196 96 q-12 -6 -8 -18 q8 6 8 18 q2 -14 12 -16 q2 12 -12 16" fill="#ffffff"/>
 
-        <g transform="translate(22 0)"><!-- cabinet -->
-        <rect x="200" y="58" width="96" height="110" rx="4" fill="#6894ae" stroke="#161616" stroke-width="3.5"/>
-        <rect x="208" y="66" width="80" height="94" fill="#e9f4fa" stroke="#161616" stroke-width="2.5"/>
-        <line x1="208" y1="97" x2="288" y2="97" stroke="#161616" stroke-width="2.5"/>
-        <line x1="208" y1="128" x2="288" y2="128" stroke="#161616" stroke-width="2.5"/>
-        <!-- items -->
-        <path d="M218 96 q-6 -14 4 -22 h8 q10 8 4 22 z" fill="#ef6a55" stroke="#161616" stroke-width="2"/>
-        <circle cx="252" cy="88" r="8" fill="#9a7bc0" stroke="#161616" stroke-width="2"/>
-        <path d="M246 84 q6 4 12 0 M245 90 q7 4 14 0" stroke="#161616" stroke-width="1.3" fill="none"/>
-        <rect x="266" y="76" width="16" height="20" fill="#fff" stroke="#161616" stroke-width="2"/>
-        <path d="M268 92 l4 -7 l3 4 l2 -3 l3 6 z" fill="#6894ae"/>
-        <rect x="216" y="110" width="22" height="17" rx="2" fill="#f7e1b2" stroke="#161616" stroke-width="2"/>
-        <path d="M238 114 q6 0 6 5 q0 5 -6 5" fill="none" stroke="#161616" stroke-width="2"/>
-        <path d="M262 112 q-6 -7 0 -9 q6 2 0 9 q6 -7 12 -2 q2 6 -12 14 q-14 -8 -12 -14 q6 -5 12 2" fill="#ef6a55" stroke="#161616" stroke-width="1.6"/>
-        <rect x="216" y="138" width="30" height="18" fill="#c99a6b" stroke="#161616" stroke-width="2"/>
-        <circle cx="270" cy="150" r="6" fill="none" stroke="#e0a500" stroke-width="2.4"/>
-        <circle cx="270" cy="141" r="3" fill="#ffd84a" stroke="#161616" stroke-width="1.5"/>
-        <!-- shine -->
-        <path d="M282 70 l-10 22 M286 104 l-8 16" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".9"/>
-        <!-- top sign -->
-        <rect x="204" y="40" width="88" height="18" rx="9" fill="#fff" stroke="#161616" stroke-width="3"/>
-        <text x="248" y="53.5" text-anchor="middle" font-family="Bangers, Impact" font-size="11.5" fill="#2f5568" letter-spacing=".5">CRAFT HEREFORD</text>
-        <!-- sparkles -->
-        <path d="M188 46 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3 l8 -3 z" fill="#ffd84a" stroke="#161616" stroke-width="1.8"/>
-        <path d="M308 40 l2 5 l5 2 l-5 2 l-2 5 l-2 -5 l-5 -2 l5 -2 z" fill="#ffd84a" stroke="#161616" stroke-width="1.5"/>
+        <!-- customer with coffee -->
+        <path d="M236 112 l4 -34 h22 l4 34" fill="#2f5568"/>
+        <path d="M233 84 q0 -26 18 -28 q18 2 18 28 z" fill="#6894ae"/>
+        <path d="M267 72 q10 4 13 -2"/>
+        <rect x="277" y="60" width="10" height="13" rx="2" fill="#ffffff"/>
+        <circle cx="251" cy="40" r="16" fill="#f2c4a0"/>
+        <path d="M235 39 q0 -20 18 -18 q14 2 14 14 q-8 -5 -18 -3 q-7 2 -10 8 z" fill="#8a5a3a"/>
+        <circle cx="258" cy="41" r="1.8" fill="#2f5568" stroke="none"/>
+        <path d="M255 48 q3 3 7 0" fill="none" stroke-width="2"/>
 
-        </g>
-        <!-- customer -->
-        <g stroke="#161616" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
-          <path d="M112 168 l4 -46 h28 l4 46" fill="#2f5568"/>
-          <path d="M108 128 q0 -30 22 -32 q22 2 22 32 z" fill="#ef6a55"/>
-          <path d="M150 114 q12 6 16 0" fill="none"/>
-          <rect x="162" y="104" width="12" height="16" rx="2" fill="#fff"/>
-          <path d="M162 108 h12" />
-          <circle cx="130" cy="76" r="20" fill="#f2c4a0"/>
-          <path d="M110 74 q0 -24 22 -22 q18 2 18 18 q-10 -6 -22 -4 q-8 2 -12 10 z" fill="#5a3a22"/>
-          <circle cx="139" cy="76" r="2.4" fill="#161616" stroke="none"/>
-          <path d="M136 86 q4 3 8 0" fill="none" stroke-width="2.2"/>
-        </g>
-        <!-- speech bubble -->
-        <path d="M162 54 h52 a10 10 0 0 1 10 10 v18 a10 10 0 0 1 -10 10 h-36 l-22 6 l10 -6 h-4 a10 10 0 0 1 -10 -10 v-18 a10 10 0 0 1 10 -10 z" fill="#fff" stroke="#161616" stroke-width="3"/>
-        <text x="190" y="70" text-anchor="middle" font-family="Comic Neue, Comic Sans MS" font-weight="700" font-size="12.5">Ooh! What's</text>
-        <text x="190" y="84" text-anchor="middle" font-family="Comic Neue, Comic Sans MS" font-weight="700" font-size="12.5">this?</text>
-      </svg>
+        <!-- cabinet -->
+        <rect x="306" y="34" width="78" height="78" rx="4" fill="#6894ae"/>
+        <rect x="312" y="40" width="66" height="66" rx="2" fill="#ffffff"/>
+        <path d="M312 62 H378 M312 84 H378"/>
+        <path d="M320 61 q-5 -10 3 -16 h6 q8 6 3 16 z" fill="#f7e1b2" stroke-width="2"/>
+        <circle cx="345" cy="54" r="6" fill="#6894ae" stroke-width="2"/>
+        <rect x="358" y="45" width="13" height="16" fill="#fdf6e7" stroke-width="2"/>
+        <rect x="320" y="70" width="17" height="13" rx="2" fill="#f7e1b2" stroke-width="2"/>
+        <path d="M357 74 q-5 -6 -9 -2 q-3 4 9 10 q12 -6 9 -10 q-4 -4 -9 2 z" fill="#f7e1b2" stroke-width="2"/>
+        <rect x="320" y="91" width="22" height="13" fill="#6894ae" stroke-width="2"/>
+        <circle cx="362" cy="98" r="5" fill="none" stroke-width="2"/>
+        <path d="M372 44 l-7 14" stroke="#b9c9d1" stroke-width="3"/>
+        <!-- logo icon on cabinet -->
+        <circle cx="345" cy="28" r="11" fill="#6894ae"/>
+        <circle cx="345" cy="28" r="8" fill="none" stroke="#ffffff" stroke-width="1" stroke-dasharray="2 2"/>
+        <path d="M345 31 q-3 -4 -5 -2 q-2 2 5 6 q7 -4 5 -6 q-2 -2 -5 2 z" fill="#f7e1b2" stroke="none"/>
+      </g>
+      <!-- speech bubble -->
+      <path d="M262 4 h40 a8 8 0 0 1 8 8 v12 a8 8 0 0 1 -8 8 h-28 l-8 8 l1 -8 h-5 a8 8 0 0 1 -8 -8 v-12 a8 8 0 0 1 8 -8 z" fill="#ffffff" stroke="#2f5568" stroke-width="2.2" transform="translate(6 2)"/>
+      <text x="288" y="19" text-anchor="middle" font-family="Quicksand" font-weight="700" font-size="8.5" fill="#2f5568">Ooh! What's</text>
+      <text x="288" y="29" text-anchor="middle" font-family="Quicksand" font-weight="700" font-size="8.5" fill="#2f5568">this?</text>
+    </svg>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="panel right">
+    <div class="caption">
+      <div class="step">2</div>
+      <h2>Scan and pay</h2>
+      <p>Seen something you love? Scan the QR code with your phone camera and pay securely online.</p>
     </div>
-
-    <!-- Panel 2: pick a favourite -->
-    <div class="panel">
-      <div class="caption"><b><span class="num">2</span>Take a good look</b>Browse while you sip.</div>
-      <svg viewBox="0 0 230 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <rect width="230" height="200" fill="#6894ae"/>
-        <g opacity=".35">
-          <path d="M115 120 L0 0 L40 0 Z M115 120 L230 0 L190 0 Z M115 120 L230 120 L230 80 Z M115 120 L0 160 L0 200 Z M115 120 L230 200 L180 200 Z M115 120 L90 0 L140 0 Z" fill="#fff"/>
-        </g>
-        <!-- glass with items -->
-        <rect x="70" y="52" width="150" height="118" fill="#e9f4fa" stroke="#161616" stroke-width="3.5"/>
-        <line x1="70" y1="118" x2="220" y2="118" stroke="#161616" stroke-width="3"/>
-        <!-- mug -->
-        <path d="M92 116 v-34 h30 v34 z" fill="#f7e1b2" stroke="#161616" stroke-width="2.6"/>
-        <path d="M122 88 q12 0 12 12 q0 10 -12 10" fill="none" stroke="#161616" stroke-width="2.6"/>
-        <path d="M96 96 q11 -6 22 0" fill="none" stroke="#6894ae" stroke-width="3"/>
-        <!-- vase -->
-        <path d="M160 116 q-14 -18 0 -36 v-8 h14 v8 q14 18 0 36 z" fill="#ef6a55" stroke="#161616" stroke-width="2.6"/>
-        <path d="M156 98 h22" stroke="#fff" stroke-width="2.4"/>
-        <!-- necklace and scarf bottom shelf -->
-        <path d="M92 128 q22 30 44 0" fill="none" stroke="#e0a500" stroke-width="2.6"/>
-        <circle cx="114" cy="150" r="5" fill="#6894ae" stroke="#161616" stroke-width="2"/>
-        <rect x="150" y="134" width="56" height="26" rx="4" fill="#9a7bc0" stroke="#161616" stroke-width="2.6"/>
-        <path d="M156 140 v14 M164 140 v14 M172 140 v14 M180 140 v14 M188 140 v14 M196 140 v14" stroke="#7b5ea3" stroke-width="2"/>
-        <path d="M206 58 l-14 30" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
-        <!-- face close-up -->
-        <g stroke="#161616" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
-          <path d="M-4 200 q4 -40 46 -42 q42 2 46 42 z" fill="#ef6a55"/>
-          <circle cx="44" cy="128" r="34" fill="#f2c4a0"/>
-          <path d="M10 124 q-2 -42 38 -40 q30 2 30 30 q-16 -12 -38 -8 q-16 4 -30 18 z" fill="#5a3a22"/>
-          <path d="M40 126 q-6 -8 -11 -2 q-4 5 11 14 q15 -9 11 -14 q-5 -6 -11 2 z" fill="#ef6a55" stroke-width="2"/>
-          <path d="M64 126 q-6 -8 -11 -2 q-4 5 11 14 q15 -9 11 -14 q-5 -6 -11 2 z" fill="#ef6a55" stroke-width="2" transform="translate(4 0)"/>
-          <path d="M42 146 q10 10 22 0" fill="#fff"/>
-        </g>
-        <!-- bubble -->
-        <path d="M108 160 h100 a10 10 0 0 1 10 10 v6 a10 10 0 0 1 -10 10 h-100 a10 10 0 0 1 -10 -10 v-0 l-18 -14 l20 6 a10 10 0 0 1 8 -8 z" fill="#fff" stroke="#161616" stroke-width="3"/>
-        <text x="158" y="178" text-anchor="middle" font-family="Comic Neue, Comic Sans MS" font-weight="700" font-size="14">I LOVE that mug!</text>
-      </svg>
-    </div>
-  </div>
-
-  <!-- ROW 2 -->
-  <div class="row b">
-    <!-- Panel 3: scan -->
-    <div class="panel">
-      <div class="caption"><b><span class="num">3</span>Scan the QR code</b>Just use your phone camera.</div>
-      <svg viewBox="0 0 230 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <rect width="230" height="200" fill="#f7e1b2"/>
-        <rect width="230" height="200" fill="url(#dots)"/>
+    <svg viewBox="0 0 400 130" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <g stroke="#2f5568" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
         <!-- cabinet side with QR sticker -->
-        <rect x="128" y="40" width="120" height="180" fill="#6894ae" stroke="#161616" stroke-width="3.5"/>
-        <rect x="146" y="70" width="70" height="80" rx="6" fill="#fff" stroke="#161616" stroke-width="3"/>
-        <g fill="#161616">
-          <rect x="154" y="78" width="18" height="18"/><rect x="158" y="82" width="10" height="10" fill="#fff"/><rect x="161" y="85" width="4" height="4"/>
-          <rect x="190" y="78" width="18" height="18"/><rect x="194" y="82" width="10" height="10" fill="#fff"/><rect x="197" y="85" width="4" height="4"/>
-          <rect x="154" y="114" width="18" height="18"/><rect x="158" y="118" width="10" height="10" fill="#fff"/><rect x="161" y="121" width="4" height="4"/>
-          <rect x="176" y="80" width="4" height="4"/><rect x="182" y="86" width="4" height="4"/><rect x="176" y="92" width="4" height="8"/>
-          <rect x="176" y="104" width="8" height="4"/><rect x="190" y="102" width="4" height="4"/><rect x="198" y="104" width="10" height="4"/>
-          <rect x="156" y="102" width="4" height="4"/><rect x="164" y="104" width="8" height="4"/><rect x="182" y="112" width="4" height="8"/>
-          <rect x="190" y="114" width="8" height="4"/><rect x="202" y="112" width="4" height="10"/><rect x="176" y="124" width="4" height="4"/>
-          <rect x="186" y="124" width="10" height="4"/><rect x="200" y="126" width="8" height="6"/><rect x="178" y="130" width="4" height="4"/>
-        </g>
-        <text x="181" y="145" text-anchor="middle" font-family="Bangers, Impact" font-size="9" fill="#2f5568" letter-spacing=".5">SCAN TO BUY</text>
-        <!-- hand + phone -->
-        <g stroke="#161616" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
-          <path d="M-10 200 l40 -48 l26 18 l-30 40 z" fill="#ef6a55"/>
-          <rect x="34" y="76" width="64" height="112" rx="10" fill="#2f5568" transform="rotate(-12 66 132)"/>
-          <rect x="41" y="86" width="50" height="86" rx="4" fill="#cfe6f2" transform="rotate(-12 66 132)"/>
-          <path d="M28 162 q-6 -14 6 -18 l18 -4 q10 0 8 10 l-4 22 z" fill="#f2c4a0"/>
-          <path d="M84 136 q10 -2 10 6 q0 8 -12 8" fill="#f2c4a0"/>
-        </g>
-        <!-- viewfinder on phone screen -->
-        <g transform="rotate(-12 66 132)" stroke="#ef6a55" stroke-width="3" fill="none" stroke-linecap="round">
-          <path d="M50 108 v-8 h8 M74 100 h8 v8 M82 124 v8 h-8 M58 132 h-8 v-8"/>
-        </g>
-        <g transform="rotate(-12 66 132)" fill="#161616">
-          <rect x="56" y="106" width="8" height="8"/><rect x="68" y="106" width="8" height="8"/><rect x="56" y="118" width="8" height="8"/><rect x="69" y="120" width="5" height="5"/>
-        </g>
-        <!-- scan beams -->
-        <path d="M100 96 L146 78 M100 112 L146 146" stroke="#ef6a55" stroke-width="2.4" stroke-dasharray="5 4"/>
-        <!-- SCAN! burst -->
-        <g transform="translate(172 168) rotate(-10) scale(.85)">
-          <polygon fill="#ffd84a" stroke="#161616" stroke-width="3" stroke-linejoin="round"
-            points="0,-30 9,-14 28,-20 20,-4 40,4 20,10 26,28 8,18 0,34 -8,18 -28,26 -20,8 -40,0 -20,-6 -26,-24 -8,-14"/>
-          <text x="0" y="8" text-anchor="middle" font-family="Bangers, Impact" font-size="19" fill="#161616">SCAN!</text>
-        </g>
-      </svg>
-    </div>
+        <rect x="-10" y="10" width="92" height="130" fill="#6894ae"/>
+        <rect x="18" y="36" width="50" height="58" rx="5" fill="#ffffff"/>
+      </g>
+      <g fill="#2f5568">
+        <rect x="24" y="42" width="13" height="13"/><rect x="27" y="45" width="7" height="7" fill="#fff"/><rect x="29" y="47" width="3" height="3"/>
+        <rect x="49" y="42" width="13" height="13"/><rect x="52" y="45" width="7" height="7" fill="#fff"/><rect x="54" y="47" width="3" height="3"/>
+        <rect x="24" y="67" width="13" height="13"/><rect x="27" y="70" width="7" height="7" fill="#fff"/><rect x="29" y="72" width="3" height="3"/>
+        <rect x="40" y="43" width="3" height="3"/><rect x="44" y="48" width="3" height="3"/><rect x="40" y="52" width="3" height="6"/>
+        <rect x="40" y="61" width="6" height="3"/><rect x="49" y="59" width="3" height="3"/><rect x="55" y="61" width="7" height="3"/>
+        <rect x="25" y="59" width="3" height="3"/><rect x="31" y="61" width="6" height="3"/><rect x="44" y="67" width="3" height="6"/>
+        <rect x="49" y="68" width="6" height="3"/><rect x="58" y="67" width="3" height="7"/><rect x="40" y="76" width="3" height="3"/>
+        <rect x="47" y="76" width="7" height="3"/><rect x="56" y="77" width="6" height="4"/>
+      </g>
+      <text x="43" y="89.5" text-anchor="middle" font-family="Comfortaa" font-weight="700" font-size="5.6" fill="#6894ae">scan to buy</text>
+      <!-- scan lines -->
+      <path d="M70 46 L118 40 M70 86 L118 98" stroke="#6894ae" stroke-width="1.8" stroke-dasharray="4 3" fill="none"/>
+      <g stroke="#2f5568" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+        <!-- phone in hand -->
+        <rect x="118" y="18" width="58" height="104" rx="9" fill="#2f5568"/>
+        <rect x="124" y="28" width="46" height="84" rx="3" fill="#ffffff" stroke-width="1.8"/>
+        <path d="M158 140 l0 -26 q0 -10 10 -10 h14 q10 0 12 10 l6 30" fill="#f2c4a0"/>
+        <path d="M118 84 q-12 2 -10 12 q2 8 12 6" fill="#f2c4a0"/>
+        <path d="M118 66 q-12 2 -10 12 q2 6 10 6" fill="#f2c4a0"/>
+      </g>
+      <!-- checkout on screen -->
+      <rect x="130" y="34" width="34" height="26" rx="3" fill="#f7e1b2"/>
+      <path d="M140 56 v-15 h12 v15 z M152 45 q5 0 5 4 q0 4 -5 4" fill="#ffffff" stroke="#2f5568" stroke-width="1.6"/>
+      <rect x="130" y="65" width="26" height="3.5" rx="1.75" fill="#b9c9d1"/>
+      <rect x="130" y="72" width="18" height="3.5" rx="1.75" fill="#b9c9d1"/>
+      <rect x="130" y="84" width="34" height="14" rx="7" fill="#6894ae"/>
+      <rect x="135" y="89" width="6" height="5" rx="1" fill="#fff"/>
+      <path d="M136.3 89 v-1.4 a1.7 1.7 0 0 1 3.4 0 v1.4" fill="none" stroke="#fff" stroke-width="1.1"/>
+      <text x="153" y="94.5" text-anchor="middle" font-family="Comfortaa" font-weight="700" font-size="6.5" fill="#fff">Pay</text>
+      <!-- tick badge -->
+      <circle cx="182" cy="26" r="11" fill="#6894ae" stroke="#2f5568" stroke-width="2.2"/>
+      <circle cx="182" cy="26" r="8" fill="none" stroke="#fff" stroke-width="1" stroke-dasharray="2 2"/>
+      <path d="M177 26 l3.5 3.5 l6.5 -7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- speech bubble -->
+      <path d="M196 44 h28 a8 8 0 0 1 8 8 v10 a8 8 0 0 1 -8 8 h-28 a8 8 0 0 1 -8 -8 v-3 l-8 -2 l8 -4 v-1 a8 8 0 0 1 8 -8 z" transform="translate(-6 0)" fill="#ffffff" stroke="#2f5568" stroke-width="2.2"/>
+      <text x="204" y="55" text-anchor="middle" font-family="Quicksand" font-weight="700" font-size="8.5" fill="#2f5568">Easy</text>
+      <text x="204" y="65" text-anchor="middle" font-family="Quicksand" font-weight="700" font-size="8.5" fill="#2f5568">peasy!</text>
+    </svg>
+  </section>
 
-    <!-- Panel 4: pay -->
-    <div class="panel">
-      <div class="caption"><b><span class="num">4</span>Pay securely online</b>All done on your phone. No till needed.</div>
-      <svg viewBox="0 0 330 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <rect width="330" height="200" fill="#fdf6e7"/>
-        <g opacity=".5">
-          <path d="M240 110 L330 40 L330 70 Z M240 110 L330 150 L330 180 Z M240 110 L280 200 L310 200 Z M240 110 L200 0 L230 0 Z M240 110 L300 0 L330 0 Z" fill="#f7e1b2"/>
-        </g>
-        <!-- table -->
-        <rect x="0" y="160" width="190" height="14" fill="#c99a6b" stroke="#161616" stroke-width="3"/>
-        <path d="M30 174 v30 M160 174 v30" stroke="#161616" stroke-width="5"/>
-        <!-- cup on table -->
-        <g stroke="#161616" stroke-width="2.6" stroke-linejoin="round">
-          <path d="M28 160 l3 -24 h22 l3 24 z" fill="#fff"/>
-          <path d="M54 142 q10 0 9 8 q-1 7 -9 6" fill="none"/>
-          <path d="M36 130 q3 -6 0 -12 M44 130 q3 -6 0 -12" fill="none" stroke-width="1.8"/>
-        </g>
-        <!-- seated customer -->
-        <g stroke="#161616" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
-          <path d="M92 160 q0 -50 30 -52 q30 2 30 52 z" fill="#ef6a55"/>
-          <circle cx="122" cy="84" r="22" fill="#f2c4a0"/>
-          <path d="M100 82 q0 -26 24 -24 q20 2 20 20 q-10 -6 -24 -4 q-9 2 -14 10 z" fill="#5a3a22"/>
-          <path d="M126 86 q3 -3 6 0" fill="none" stroke-width="2.4"/>
-          <path d="M126 96 q5 5 10 0" fill="none" stroke-width="2.4"/>
-          <path d="M146 130 q16 -2 24 -14" fill="none"/>
-          <rect x="164" y="98" width="14" height="24" rx="3" fill="#2f5568" transform="rotate(10 171 110)"/>
-        </g>
-        <!-- big phone close-up -->
-        <g stroke="#161616" stroke-linejoin="round">
-          <rect x="212" y="22" width="96" height="168" rx="14" fill="#2f5568" stroke-width="3.5"/>
-          <rect x="220" y="36" width="80" height="140" rx="5" fill="#fff" stroke-width="2.4"/>
-        </g>
-        <text x="260" y="52" text-anchor="middle" font-family="Bangers, Impact" font-size="12" fill="#2f5568" letter-spacing=".5">CHECKOUT</text>
-        <rect x="228" y="60" width="64" height="40" rx="4" fill="#f7e1b2" stroke="#161616" stroke-width="2"/>
-        <path d="M250 94 v-24 h18 v24 z" fill="#fff" stroke="#161616" stroke-width="2"/>
-        <path d="M268 76 q7 0 7 7 q0 6 -7 6" fill="none" stroke="#161616" stroke-width="2"/>
-        <rect x="228" y="106" width="44" height="5" rx="2.5" fill="#c9d6de"/>
-        <rect x="228" y="116" width="30" height="5" rx="2.5" fill="#c9d6de"/>
-        <!-- pay button -->
-        <rect x="228" y="134" width="64" height="22" rx="11" fill="#6894ae" stroke="#161616" stroke-width="2.4"/>
-        <g transform="translate(240 139)">
-          <rect x="0" y="5" width="10" height="8" rx="1.5" fill="#fff"/>
-          <path d="M2 5 v-2 a3 3 0 0 1 6 0 v2" fill="none" stroke="#fff" stroke-width="1.8"/>
-        </g>
-        <text x="270" y="149.5" text-anchor="middle" font-family="Bangers, Impact" font-size="12" fill="#fff" letter-spacing=".5">PAY</text>
-        <!-- tap finger -->
-        <g stroke="#161616" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
-          <path d="M276 200 l2 -42 q2 -8 8 -2 l2 18 q12 -2 18 6 l2 20 z" fill="#f2c4a0"/>
-        </g>
-        <path d="M262 160 l-8 6 M268 164 l-4 9 M290 160 l8 6" stroke="#161616" stroke-width="2.2" stroke-linecap="round"/>
-        <!-- DONE burst -->
-        <g transform="translate(192 52) rotate(-8)">
-          <polygon fill="#ef6a55" stroke="#161616" stroke-width="3" stroke-linejoin="round"
-            points="0,-30 9,-14 28,-20 20,-4 40,4 20,10 26,28 8,18 0,34 -8,18 -28,26 -20,8 -40,0 -20,-6 -26,-24 -8,-14"/>
-          <text x="0" y="8" text-anchor="middle" font-family="Bangers, Impact" font-size="17" fill="#fff" stroke="#161616" stroke-width="1" paint-order="stroke">BEEP!</text>
-        </g>
-        <!-- bubble -->
-        <path d="M14 66 h66 a10 10 0 0 1 10 10 v4 l14 4 l-14 6 a10 10 0 0 1 -10 6 h-66 a10 10 0 0 1 -10 -10 v-10 a10 10 0 0 1 10 -10 z" fill="#fff" stroke="#161616" stroke-width="3"/>
-        <text x="48" y="86" text-anchor="middle" font-family="Comic Neue, Comic Sans MS" font-weight="700" font-size="14">Easy peasy!</text>
-      </svg>
+  <!-- STEP 3 -->
+  <section class="panel">
+    <div class="caption">
+      <div class="step">3</div>
+      <h2>Take it home</h2>
+      <p>Something handmade and unique, made by a maker just down the road.</p>
     </div>
-  </div>
-
-  <!-- ROW 3 -->
-  <div class="row a">
-    <!-- Panel 5: take it home -->
-    <div class="panel">
-      <div class="caption"><b><span class="num">5</span>Take home something handmade</b>One-of-a-kind, made just down the road.</div>
-      <svg viewBox="0 0 330 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <rect width="330" height="200" fill="#cfe6f2"/>
+    <svg viewBox="0 0 400 130" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <g stroke="#2f5568" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
         <!-- sun -->
-        <g transform="translate(286 72)">
-          <g stroke="#161616" stroke-width="2.6" stroke-linecap="round">
-            <path d="M0 -34 v-10 M0 34 v10 M-34 0 h-10 M34 0 h10 M24 -24 l7 -7 M-24 24 l-7 7 M24 24 l7 7 M-24 -24 l-7 -7"/>
-          </g>
-          <circle r="24" fill="#ffd84a" stroke="#161616" stroke-width="3"/>
-          <circle cx="-8" cy="-4" r="2.4" fill="#161616"/><circle cx="8" cy="-4" r="2.4" fill="#161616"/>
-          <path d="M-8 6 q8 8 16 0" fill="none" stroke="#161616" stroke-width="2.4" stroke-linecap="round"/>
-        </g>
+        <circle cx="362" cy="32" r="13" fill="#f7e1b2"/>
+        <path d="M362 12 v-5 M362 52 v5 M342 32 h-5 M382 32 h5 M348 18 l-4 -4 M376 18 l4 -4 M348 46 l-4 4 M376 46 l4 4" stroke-width="2"/>
         <!-- hills -->
-        <path d="M-10 150 q80 -50 170 -10 q90 -40 180 10 v60 h-350 z" fill="#8cc084" stroke="#161616" stroke-width="3"/>
-        <path d="M-10 172 q120 -26 350 4 v30 h-350 z" fill="#6aa864" stroke="#161616" stroke-width="3"/>
+        <path d="M150 100 q60 -34 120 -8 q70 -30 140 6 v40 h-260 z" fill="#b9c9d1"/>
+        <path d="M150 116 q100 -20 260 2 v30 h-260 z" fill="#6894ae"/>
         <!-- path -->
-        <path d="M150 200 q10 -20 40 -30 q30 -10 60 -40" fill="none" stroke="#f7e1b2" stroke-width="12" stroke-linecap="round"/>
-        <!-- little house far -->
-        <g stroke="#161616" stroke-width="2.4" stroke-linejoin="round">
-          <rect x="246" y="112" width="26" height="20" fill="#fff"/>
-          <path d="M242 114 l17 -14 l17 14 z" fill="#ef6a55"/>
-          <rect x="255" y="120" width="8" height="12" fill="#2f5568"/>
-        </g>
+        <path d="M262 140 q6 -14 30 -22 q26 -8 44 -28" fill="none" stroke="#ffffff" stroke-width="7"/>
+        <!-- house -->
+        <rect x="330" y="76" width="22" height="16" fill="#ffffff"/>
+        <path d="M326 78 l15 -12 l15 12 z" fill="#2f5568"/>
+        <rect x="338" y="83" width="6" height="9" fill="#f7e1b2"/>
         <!-- walking customer -->
-        <g stroke="#161616" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
-          <path d="M108 178 l10 -36 M138 178 l-8 -36" fill="none" stroke-width="7" stroke="#2f5568"/>
-          <path d="M108 178 l10 -36 M138 178 l-8 -36" fill="none" stroke-width="3"/>
-          <path d="M104 146 q0 -44 22 -46 q22 2 22 46 z" fill="#ef6a55"/>
-          <path d="M104 120 q-16 4 -18 16" fill="none"/>
-          <!-- carrying wrapped gift -->
-          <rect x="140" y="110" width="34" height="30" rx="2" fill="#f7e1b2"/>
-          <path d="M157 110 v30 M140 125 h34" stroke="#ef6a55" stroke-width="3.5"/>
-          <path d="M157 110 q-10 -12 -14 -2 q4 6 14 2 q10 -12 14 -2 q-4 6 -14 2" fill="#ef6a55" stroke-width="2"/>
-          <path d="M146 118 q-6 4 -2 12" fill="none"/>
-          <circle cx="126" cy="80" r="21" fill="#f2c4a0"/>
-          <path d="M105 78 q0 -25 23 -23 q19 2 19 19 q-10 -6 -23 -4 q-9 2 -13 10 z" fill="#5a3a22"/>
-          <path d="M128 80 q3 -3 6 0 M118 80 q3 -3 6 0" fill="none" stroke-width="2.2"/>
-          <path d="M120 90 q7 7 14 0" fill="#fff" stroke-width="2.2"/>
-        </g>
-        <!-- floating hearts -->
-        <g stroke="#161616" stroke-width="2" fill="#ef6a55">
-          <path d="M186 74 q-6 -8 -11 -2 q-4 5 11 14 q15 -9 11 -14 q-5 -6 -11 2 z"/>
-          <path d="M206 46 q-4 -6 -8 -1 q-3 4 8 10 q11 -6 8 -10 q-4 -5 -8 1 z"/>
-          <path d="M70 70 q-4 -6 -8 -1 q-3 4 8 10 q11 -6 8 -10 q-4 -5 -8 1 z"/>
-        </g>
-        <!-- bubble -->
-        <path d="M14 104 h66 a10 10 0 0 1 10 10 v14 a10 10 0 0 1 -10 10 h-4 l14 12 l-24 -12 h-52 a10 10 0 0 1 -10 -10 v-14 a10 10 0 0 1 10 -10 z" fill="#fff" stroke="#161616" stroke-width="3" transform="translate(-6 -30)"/>
-        <text x="40" y="91" text-anchor="middle" font-family="Comic Neue, Comic Sans MS" font-weight="700" font-size="12.5">Made in</text>
-        <text x="40" y="105" text-anchor="middle" font-family="Comic Neue, Comic Sans MS" font-weight="700" font-size="12.5">Herefordshire!</text>
-      </svg>
-    </div>
+        <path d="M226 124 l8 -28 M250 124 l-6 -28" stroke-width="6"/>
+        <path d="M222 100 q0 -36 18 -38 q18 2 18 38 z" fill="#6894ae"/>
+        <path d="M222 80 q-12 4 -14 14" fill="none"/>
+        <!-- wrapped gift -->
+        <rect x="252" y="72" width="28" height="24" rx="2" fill="#f7e1b2"/>
+        <path d="M266 72 v24 M252 84 h28" stroke-width="2.2"/>
+        <path d="M266 72 q-8 -10 -11 -2 q3 5 11 2 q8 -10 11 -2 q-3 5 -11 2" fill="#ffffff" stroke-width="1.8"/>
+        <path d="M256 78 q-5 4 -2 10" fill="none"/>
+        <circle cx="240" cy="46" r="16" fill="#f2c4a0"/>
+        <path d="M224 45 q0 -20 18 -18 q14 2 14 14 q-8 -5 -18 -3 q-7 2 -10 8 z" fill="#8a5a3a"/>
+        <path d="M241 47 q2.5 -2.5 5 0 M233 47 q2.5 -2.5 5 0" fill="none" stroke-width="1.8"/>
+        <path d="M236 54 q5 5 10 0" fill="#ffffff" stroke-width="1.8"/>
+      </g>
+      <!-- floating hearts in logo cream -->
+      <g fill="#f7e1b2" stroke="#2f5568" stroke-width="1.6">
+        <path d="M290 52 q-4 -6 -8 -1 q-3 4 8 10 q11 -6 8 -10 q-4 -5 -8 1 z"/>
+        <path d="M304 34 q-3 -4 -6 -1 q-2 3 6 7 q8 -4 6 -7 q-3 -3 -6 1 z"/>
+      </g>
+      <!-- speech bubble -->
+      <path d="M166 10 h56 a8 8 0 0 1 8 8 v10 a8 8 0 0 1 -8 8 h-4 l10 10 l-20 -10 h-42 a8 8 0 0 1 -8 -8 v-10 a8 8 0 0 1 8 -8 z" fill="#ffffff" stroke="#2f5568" stroke-width="2.2"/>
+      <text x="194" y="21" text-anchor="middle" font-family="Quicksand" font-weight="700" font-size="8.5" fill="#2f5568">Made in</text>
+      <text x="194" y="31" text-anchor="middle" font-family="Quicksand" font-weight="700" font-size="8.5" fill="#2f5568">Herefordshire!</text>
+    </svg>
+  </section>
 
-    <!-- Panel 6: stays local -->
-    <div class="panel" style="background:#2f5568">
-      <svg viewBox="0 0 230 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <rect width="230" height="200" fill="#2f5568"/>
-        <g opacity=".18" fill="#fff">
-          <path d="M115 100 L0 0 L50 0 Z M115 100 L230 0 L180 0 Z M115 100 L230 100 L230 60 Z M115 100 L230 200 L180 200 Z M115 100 L0 200 L50 200 Z M115 100 L0 100 L0 140 Z"/>
-        </g>
-        <text x="115" y="36" text-anchor="middle" font-family="Bangers, Impact" font-size="26" fill="#ffd84a" stroke="#161616" stroke-width="5" paint-order="stroke" letter-spacing="1" transform="rotate(-3 115 30)">EVERY PURCHASE</text>
-        <text x="115" y="62" text-anchor="middle" font-family="Bangers, Impact" font-size="26" fill="#ffd84a" stroke="#161616" stroke-width="5" paint-order="stroke" letter-spacing="1" transform="rotate(-3 115 56)">STAYS LOCAL!</text>
-        <!-- three badges -->
-        <g stroke="#161616" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
-          <!-- maker: yarn + needles -->
-          <circle cx="42" cy="110" r="26" fill="#f7e1b2"/>
-          <circle cx="42" cy="112" r="13" fill="#9a7bc0" stroke-width="2.4"/>
-          <path d="M32 106 q10 6 20 0 M31 114 q11 6 22 0" fill="none" stroke-width="1.6"/>
-          <path d="M28 92 l26 30 M56 92 l-26 30" stroke-width="2.6"/>
-          <!-- cafe: cup -->
-          <circle cx="115" cy="110" r="26" fill="#f7e1b2"/>
-          <path d="M103 100 h20 l-2 20 h-16 z" fill="#fff" stroke-width="2.4"/>
-          <path d="M123 104 q8 0 7 6 q-1 6 -8 5" fill="none" stroke-width="2.4"/>
-          <path d="M109 96 q2 -4 0 -8 M116 96 q2 -4 0 -8" fill="none" stroke-width="1.8"/>
-          <!-- volunteers: heart -->
-          <circle cx="188" cy="110" r="26" fill="#f7e1b2"/>
-          <path d="M188 104 q-8 -12 -16 -4 q-6 8 16 22 q22 -14 16 -22 q-8 -8 -16 4 z" fill="#ef6a55" stroke-width="2.4"/>
-        </g>
-        <g font-family="Comic Neue, Comic Sans MS" font-weight="700" font-size="11" fill="#fff" text-anchor="middle">
-          <text x="42" y="152">Most goes</text><text x="42" y="165">back to</text><text x="42" y="178">the maker</text>
-          <text x="115" y="152">Our host</text><text x="115" y="165">cafés get</text><text x="115" y="178">a share</text>
-          <text x="188" y="152">Run by</text><text x="188" y="165">local</text><text x="188" y="178">volunteers</text>
-        </g>
-      </svg>
+  <!-- STAYS LOCAL -->
+  <section class="local">
+    <h3>Every purchase<br>stays local</h3>
+    <div>
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#6894ae"/><circle cx="20" cy="20" r="15.5" fill="none" stroke="#fff" stroke-width=".9" stroke-dasharray="2 2"/><circle cx="20" cy="21" r="7" fill="#f7e1b2"/><path d="M14.5 18.5 q5.5 3 11 0 M14 22.5 q6 3 12 0" stroke="#2f5568" stroke-width="1" fill="none"/><path d="M12 12 l15 17 M28 12 l-15 17" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <span>Most of your money goes to the maker</span>
     </div>
-  </div>
+    <div>
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#6894ae"/><circle cx="20" cy="20" r="15.5" fill="none" stroke="#fff" stroke-width=".9" stroke-dasharray="2 2"/><path d="M13 15 h12 l-1.5 13 h-9 z" fill="#fff"/><path d="M25 17.5 q5 0 4.5 4 q-.5 3.5 -5 3" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M17 12.5 q1.5 -2 0 -4 M21 12.5 q1.5 -2 0 -4" stroke="#f7e1b2" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>
+      <span>Our host cafés get a share of every sale</span>
+    </div>
+    <div>
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#6894ae"/><circle cx="20" cy="20" r="15.5" fill="none" stroke="#fff" stroke-width=".9" stroke-dasharray="2 2"/><path d="M20 17 q-4.5 -7 -9 -2.5 q-3.5 4.5 9 12.5 q12.5 -8 9 -12.5 q-4.5 -4.5 -9 2.5 z" fill="#f7e1b2"/></svg>
+      <span>Run by local volunteers</span>
+    </div>
+  </section>
 
-  <!-- FOOTER -->
   <footer class="footer">
-    <span><strong>crafthereford.uk</strong></span>
+    <b>crafthereford.uk</b>
     <span>Questions about a piece? Find us on Instagram &amp; Facebook.</span>
   </footer>
 </div>
