@@ -70,12 +70,12 @@
 
   /* stays local */
   .local {
-    background: var(--cream); border-radius: 6mm; padding: 3.5mm 6mm;
-    display: grid; grid-template-columns: auto 1fr 1fr 1fr; gap: 5mm; align-items: center;
+    background: var(--cream); border-radius: 6mm; padding: 4.5mm 7mm;
+    display: flex; align-items: center; justify-content: center; gap: 5mm;
   }
-  .local h3 { font-family: "Comfortaa", sans-serif; font-size: 5.2mm; line-height: 1.25; margin: 0; }
-  .local div { display: flex; align-items: center; gap: 2.5mm; font-size: 3.6mm; line-height: 1.3; }
-  .local svg { width: 11mm; height: 11mm; flex: none; }
+  .local h3 { font-family: "Comfortaa", sans-serif; font-size: 6mm; line-height: 1.2; margin: 0 0 1mm; }
+  .local p { margin: 0; font-size: 4mm; }
+  .local svg { width: 13mm; height: 13mm; flex: none; }
 
   .footer {
     display: flex; justify-content: space-between; align-items: center;
@@ -128,14 +128,21 @@
         <text x="43" y="89.5" text-anchor="middle" font-family="Comfortaa" font-weight="700" font-size="5.6" fill="#6894ae">scan to buy</text>
       </g>
       <!-- scan lines -->
-      <path d="M272 44 L334 40 M272 92 L334 92" stroke="#6894ae" stroke-width="1.8" stroke-dasharray="4 3" fill="none"/>
-      <g stroke="#2f5568" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
-        <!-- phone in hand -->
-        <rect x="214" y="18" width="58" height="104" rx="9" fill="#2f5568"/>
-        <rect x="220" y="28" width="46" height="84" rx="3" fill="#ffffff" stroke-width="1.8"/>
-        <path d="M254 140 l0 -26 q0 -10 10 -10 h14 q10 0 12 10 l6 30" fill="#f2c4a0"/>
-        <path d="M214 84 q-12 2 -10 12 q2 8 12 6" fill="#f2c4a0"/>
-        <path d="M214 66 q-12 2 -10 12 q2 6 10 6" fill="#f2c4a0"/>
+      <path d="M278 44 L334 40 M278 86 L334 90" stroke="#6894ae" stroke-width="1.8" stroke-dasharray="4 3" fill="none"/>
+      <!-- hand and phone: same construction as step 2 -->
+      <g transform="translate(130 2)">
+        <g stroke="#2f5568" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+          <ellipse cx="94" cy="112" rx="18" ry="12" fill="#f2c4a0"/>
+          <rect x="138" y="90" width="9" height="7" rx="3.5" fill="#f2c4a0"/>
+          <rect x="138" y="98" width="10" height="7" rx="3.5" fill="#f2c4a0"/>
+          <rect x="137" y="106" width="9" height="7" rx="3.5" fill="#f2c4a0"/>
+          <rect x="84" y="16" width="60" height="100" rx="10" fill="#2f5568"/>
+          <rect x="90" y="25" width="48" height="82" rx="3" fill="#ffffff" stroke-width="1.8"/>
+        </g>
+        <!-- front of the hand, thumb resting on the screen edge -->
+        <path d="M68 140 C70 116 76 104 86 100 L97 94 Q103 91 105 96 Q106 101 100 104 L95 107 Q93 113 99 124 L102 140 Z"
+              fill="#f2c4a0" stroke="#2f5568" stroke-width="2.6" stroke-linejoin="round"/>
+        <path d="M99.5 94 q3 -2 5 1" fill="none" stroke="#2f5568" stroke-width="1.4" stroke-linecap="round"/>
       </g>
       <!-- viewfinder -->
       <path d="M229 50 v-8 h8 M249 42 h8 v8 M257 74 v8 h-8 M237 82 h-8 v-8" fill="none" stroke="#6894ae" stroke-width="2.4" stroke-linecap="round"/>
@@ -143,7 +150,7 @@
         <rect x="234" y="47" width="8" height="8"/><rect x="244" y="47" width="8" height="8"/><rect x="234" y="69" width="8" height="8" transform="translate(0 -12)"/>
         <rect x="245" y="59" width="4" height="4"/><rect x="249" y="63" width="3" height="3"/>
       </g>
-      <text x="243" y="98" text-anchor="middle" font-family="Quicksand" font-weight="700" font-size="6" fill="#6894ae">Open link</text>
+      <text x="250" y="94" text-anchor="middle" font-family="Quicksand" font-weight="700" font-size="6" fill="#6894ae">Open link</text>
       <!-- sparkle -->
       <path d="M302 18 l2 6 l6 2 l-6 2 l-2 6 l-2 -6 l-6 -2 l6 -2 z" fill="#f7e1b2" stroke="#2f5568" stroke-width="1.6" stroke-linejoin="round"/>
       <!-- sound effect -->
@@ -257,20 +264,12 @@
     </svg>
   </section>
 
-  <!-- STAYS LOCAL -->
+  <!-- SUPPORTING LOCAL CRAFTERS -->
   <section class="local">
-    <h3>Every purchase<br>stays local</h3>
+    <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#6894ae"/><circle cx="20" cy="20" r="15.5" fill="none" stroke="#fff" stroke-width=".9" stroke-dasharray="2 2"/><path d="M20 17 q-4.5 -7 -9 -2.5 q-3.5 4.5 9 12.5 q12.5 -8 9 -12.5 q-4.5 -4.5 -9 2.5 z" fill="#f7e1b2"/></svg>
     <div>
-      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#6894ae"/><circle cx="20" cy="20" r="15.5" fill="none" stroke="#fff" stroke-width=".9" stroke-dasharray="2 2"/><circle cx="20" cy="21" r="7" fill="#f7e1b2"/><path d="M14.5 18.5 q5.5 3 11 0 M14 22.5 q6 3 12 0" stroke="#2f5568" stroke-width="1" fill="none"/><path d="M12 12 l15 17 M28 12 l-15 17" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>
-      <span>Most of your money goes to the maker</span>
-    </div>
-    <div>
-      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#6894ae"/><circle cx="20" cy="20" r="15.5" fill="none" stroke="#fff" stroke-width=".9" stroke-dasharray="2 2"/><path d="M13 15 h12 l-1.5 13 h-9 z" fill="#fff"/><path d="M25 17.5 q5 0 4.5 4 q-.5 3.5 -5 3" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M17 12.5 q1.5 -2 0 -4 M21 12.5 q1.5 -2 0 -4" stroke="#f7e1b2" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>
-      <span>Our host cafés get a share of every sale</span>
-    </div>
-    <div>
-      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#6894ae"/><circle cx="20" cy="20" r="15.5" fill="none" stroke="#fff" stroke-width=".9" stroke-dasharray="2 2"/><path d="M20 17 q-4.5 -7 -9 -2.5 q-3.5 4.5 9 12.5 q12.5 -8 9 -12.5 q-4.5 -4.5 -9 2.5 z" fill="#f7e1b2"/></svg>
-      <span>Run by local volunteers</span>
+      <h3>Supporting local crafters</h3>
+      <p>Every purchase helps a Herefordshire maker and the café that hosts us.</p>
     </div>
   </section>
 
